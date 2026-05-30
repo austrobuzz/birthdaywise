@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Sharvariii ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff9a9e,#fad0c4,#fbc2eb,#a18cd1);
+min-height:100vh;
+overflow-x:hidden;
+}
+
+/* PAGES */
+
+.page{
+display:none;
+min-height:100vh;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+padding:20px;
+}
+
+.active{
+display:flex;
+}
+
+/* LOGIN CARD */
+
+.card{
+width:90%;
+max-width:450px;
+padding:30px;
+border-radius:20px;
+background:rgba(255,255,255,0.2);
+backdrop-filter:blur(10px);
+}
+
+h1{
+color:white;
+margin-bottom:15px;
+}
+
+p{
+color:white;
+}
+
+input{
+width:100%;
+padding:14px;
+margin:15px 0;
+border:none;
+border-radius:10px;
+font-size:16px;
+}
+
+button{
+padding:14px 25px;
+border:none;
+border-radius:10px;
+background:#ff4081;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+#error{
+color:white;
+margin-top:10px;
+font-weight:bold;
+}
+
+/* MUSIC */
+
+audio{
+display:none;
+}
+
+/* HEARTS */
+
+.heart{
+position:fixed;
+bottom:-20px;
+font-size:22px;
+animation:floatUp linear forwards;
+pointer-events:none;
+z-index:9999;
+}
+
+@keyframes floatUp{
+0%{
+transform:translateY(0) scale(1);
+opacity:1;
+}
+100%{
+transform:translateY(-110vh) scale(1.4) rotate(360deg);
+opacity:0;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="birthday-song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+
+<div id="page1" class="page active">
+
+<div class="card">
+
+<h1>🎂 Birthday Surprise 🎂</h1>
+<p>Special For Sharvariii ❤️</p>
+
+<input type="password" id="password" placeholder="Enter Password">
+
+<button onclick="checkPassword()">Open Surprise ✨</button>
+
+<p id="error"></p>
+
+</div>
+
+</div>
+<!-- PAGE 2 -->
+
+<div id="page2" class="page">
+
+<h1 style="color:white;margin-bottom:20px;">
+❤️ Happy Birthday Sharvariii ❤️
+</h1>
+
+<div class="slideshow">
+
+<img src="https://i.postimg.cc/9DTGg0GM/photo1-(8).jpg" class="slide active-slide">
+<img src="https://i.postimg.cc/sMSpHxpD/photo1-(9).jpg" class="slide">
+<img src="https://i.postimg.cc/FYcjCzjK/photo1-jpg.jpg" class="slide">
+<img src="https://i.postimg.cc/DSsqp0q0/photo2-jpg.jpg" class="slide">
+<img src="https://i.postimg.cc/G4Ykgtk9/photo3.jpg" class="slide">
+<img src="https://i.postimg.cc/Sn8W1RWJ/photo4.jpg" class="slide">
+<img src="https://i.postimg.cc/186p7Xp8/photo5-jpg.jpg" class="slide">
+<img src="https://i.postimg.cc/K1LnpjnK/photo6.jpg" class="slide">
+<img src="https://i.postimg.cc/gxRvtjvX/photo8.jpg" class="slide">
+<img src="https://i.postimg.cc/2qDnsYwz/photo9.jpg" class="slide">
+<img src="https://i.postimg.cc/186p7XpP/xcc.jpg" class="slide">
+
+</div>
+
+<br>
+
+<button onclick="openWish()">
+Next Surprise 🎁
+</button>
+
+</div>
+
+<style>
+
+/* BIG CENTER SLIDESHOW FIX */
+
+.slideshow{
+position:relative;
+width:95%;
+max-width:750px;
+height:650px;
+margin:auto;
+overflow:hidden;
+border-radius:25px;
+background:white;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.slide{
+position:absolute;
+width:100%;
+height:100%;
+object-fit:contain;
+opacity:0;
+transition:opacity 1s ease;
+}
+
+.active-slide{
+opacity:1;
+}
+
+@media(max-width:768px){
+.slideshow{
+height:450px;
+}
+}
+
+</style>
+<!-- PAGE 3 -->
+
+<div id="page3" class="page">
+
+<h1 style="color:white;margin-bottom:15px;">
+🎉 Happy Birthday Sharvariii 🎉
+</h1>
+
+<div id="typingText" class="message"></div>
+
+<h2 style="color:white;margin-top:20px;">
+❤️ From Devesh Patil ❤️
+</h2>
+
+</div>
+
+<script>
+
+const PASSWORD = "162011";
+
+/* PASSWORD + MUSIC START */
+
+function checkPassword(){
+
+const pass = document.getElementById("password").value;
+
+if(pass === PASSWORD){
+
+document.getElementById("page1").style.display = "none";
+document.getElementById("page2").style.display = "flex";
+
+/* START MUSIC */
+const music = document.getElementById("music");
+music.currentTime = 0;
+
+music.play().catch(err=>{
+console.log("Music blocked:", err);
+});
+
+}else{
+document.getElementById("error").innerText = "❌ Wrong Password";
+}
+
+}
+
+/* OPEN MESSAGE PAGE */
+
+function openWish(){
+
+document.getElementById("page2").style.display = "none";
+document.getElementById("page3").style.display = "flex";
+
+startTyping();
+}
+
+/* SLIDESHOW */
+
+let index = 0;
+
+const slides = document.querySelectorAll(".slide");
+
+setInterval(()=>{
+
+slides[index].classList.remove("active-slide");
+
+index++;
+
+if(index >= slides.length){
+index = 0;
+}
+
+slides[index].classList.add("active-slide");
+
+},3000);
+
+/* TYPING MESSAGE */
+
+const message = `
+
+Happy Birthday Sharvariii ❤️
+
+Today is your special day and I just want to tell you how lucky I am to have a friend like you.
+
+We shared so many memories, laughs and fun moments 😂
+
+And yes... I still remember our block and unblock drama 😄
+
+Thank you for always being kind, supportive and amazing.
+
+I hope your life becomes full of happiness, success and peace.
+
+Keep smiling always ❤️
+
+You are truly special.
+
+Happy Birthday once again 🎂✨
+
+— Devesh Patil
+
+`;
+
+let i = 0;
+let started = false;
+
+function startTyping(){
+
+if(started) return;
+started = true;
+
+function type(){
+
+if(i < message.length){
+
+document.getElementById("typingText").innerHTML += message.charAt(i);
+i++;
+setTimeout(type, 30);
+
+}
+
+}
+
+type();
+
+}
+
+/* 💖 FIXED SMOOTH HEARTS */
+
+function createHeart(){
+
+const heart = document.createElement("div");
+heart.innerHTML = "💖";
+heart.classList.add("heart");
+
+heart.style.left = Math.random() * 100 + "vw";
+heart.style.fontSize = (Math.random() * 18 + 14) + "px";
+heart.style.animationDuration = (Math.random() * 4 + 4) + "s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},8000);
+
+}
+
+setInterval(createHeart,400);
+
+</script>
+
+</body>
+</html>
